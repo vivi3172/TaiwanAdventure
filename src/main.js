@@ -200,12 +200,18 @@ window.addEventListener('keyup', (e) => { const k = KEYMAP[e.code]; if (k) keys[
 window.addEventListener('blur', () => Object.keys(keys).forEach((k) => (keys[k] = false)));
 document.querySelectorAll('.dpad button').forEach((b) => {
   const k = b.dataset.k;
-  const on = (e) => { e.preventDefault(); keys[k] = true; b.classList.add('on'); if (drive.mode !== 'free') setMode('free'); };
+  const on = (e) => {
+    e.preventDefault();
+    try { b.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    keys[k] = true; b.classList.add('on');
+    if (drive.mode !== 'free') setMode('free');
+  };
   const off = () => { keys[k] = false; b.classList.remove('on'); };
   b.addEventListener('pointerdown', on);
   b.addEventListener('pointerup', off);
-  b.addEventListener('pointerleave', off);
+  b.addEventListener('lostpointercapture', off);
   b.addEventListener('pointercancel', off);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
 });
 
 // 拖曳畫面轉動視角、滾輪或雙指縮放
@@ -496,9 +502,13 @@ function updateDrive(dt) {
     const nr = world.nearestRoad(drive.x, drive.z);
     const onRoad = nr.d < 1.0;
     const acc = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
-    targetSpeed = acc > 0 ? (onRoad ? 9 : 5) : acc < 0 ? -3.5 : 0;
     const steer = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
-    drive.heading += steer * 2.1 * dt * THREE.MathUtils.clamp(drive.speed / 3, -1, 1);
+    targetSpeed = acc > 0 ? (onRoad ? 9 : 5) : acc < 0 ? -3.5 : 0;
+    // 只按左右鍵時（手機上很常見）：小黃車慢慢往前開並轉彎
+    if (acc === 0 && steer !== 0) targetSpeed = 3;
+    // 停住時也能原地轉向，不會「按了沒反應」
+    const turnK = Math.abs(drive.speed) < 0.6 ? 0.7 : THREE.MathUtils.clamp(drive.speed / 3, -1, 1);
+    drive.heading += steer * 2.1 * dt * turnK;
     const rate = Math.abs(targetSpeed) > Math.abs(drive.speed) ? 7 : 12;
     drive.speed += THREE.MathUtils.clamp(targetSpeed - drive.speed, -rate * dt, rate * dt);
     const nx = drive.x + Math.sin(drive.heading) * drive.speed * dt;

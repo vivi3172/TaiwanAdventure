@@ -68,7 +68,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; touch-action: ma
 
 #joystick { position: absolute; left: 14px; bottom: calc(14px + var(--safe-b)); }
 .dpad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 4px; }
-.dpad button { border-radius: 18px; border: 2px solid #fff; background: rgba(255, 250, 240, .92); box-shadow: var(--shadow); font-size: 26px; color: var(--ink); touch-action: none; }
+.dpad button { border-radius: 18px; border: 2px solid #fff; background: rgba(255, 250, 240, .92); box-shadow: var(--shadow); font-size: 26px; color: var(--ink); touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .dpad button.on { background: var(--yellow); transform: translateY(2px); }
 .dpad [data-k=up] { grid-column: 2; grid-row: 1; }
 .dpad [data-k=left] { grid-column: 1; grid-row: 2; }
