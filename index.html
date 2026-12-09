@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c69c74" />
+  <meta name="description" content="小黃車的台灣大冒險：開著小黃車，在 3D 紙雕立體童書裡環島，認識台灣的地理與文化。" />
+  <title>小黃車的台灣大冒險</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚕</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="3D 紙雕台灣世界"></canvas>
+
+    <!-- 載入中 -->
+    <div id="loading" class="screen">
+      <div class="loading-book">📖</div>
+      <p>正在剪紙、摺紙，打造台灣繪本⋯</p>
+    </div>
+
+    <!-- 封面 -->
+    <div id="cover-ui" class="screen hidden">
+      <div class="cover-actions">
+        <button id="btn-start" class="big-btn primary">📖 開始冒險</button>
+        <button id="btn-continue" class="big-btn hidden">🚗 繼續旅行</button>
+      </div>
+      <p class="cover-note">適合 6～12 歲小朋友・不需要註冊</p>
+    </div>
+    <button id="btn-skip" class="pill-btn hidden">跳過開場 ⏭</button>
+
+    <!-- 遊戲 HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-info" class="paper-card">
+        <div class="row"><span class="ico">📍</span><span id="hud-county">臺北市</span></div>
+        <div class="row next"><span class="ico">🎯</span><span id="hud-next">下一站：台北101</span></div>
+        <div class="progress" title="環島探索進度">
+          <div id="hud-bar"></div>
+          <span id="hud-progress">0 / 22 縣市</span>
+        </div>
+      </div>
+
+      <div id="hud-buttons">
+        <button class="round-btn" id="btn-passport" title="旅行護照"><span>📔</span><small>護照</small></button>
+        <button class="round-btn" id="btn-camera" title="切換視角"><span>🎥</span><small id="cam-label">跟車</small></button>
+        <button class="round-btn" id="btn-map" title="選擇目的地"><span>🗺️</span><small>目的地</small></button>
+        <button class="round-btn" id="btn-settings" title="設定"><span>⚙️</span><small>設定</small></button>
+      </div>
+
+      <canvas id="minimap" width="200" height="280" aria-label="台灣小地圖"></canvas>
+
+      <div id="drive-panel">
+        <div class="mode-switch" role="tablist">
+          <button id="mode-free" role="tab">🕹️ 自己開</button>
+          <button id="mode-auto" role="tab">🚗 自動旅行</button>
+        </div>
+        <button id="btn-go" class="big-btn primary small">▶ 出發！</button>
+      </div>
+
+      <div id="joystick" class="hidden" aria-label="方向控制">
+        <div class="dpad">
+          <button data-k="up" aria-label="前進">▲</button>
+          <button data-k="left" aria-label="左轉">◀</button>
+          <button data-k="right" aria-label="右轉">▶</button>
+          <button data-k="down" aria-label="後退">▼</button>
+        </div>
+      </div>
+      <div id="key-hint" class="hidden">⌨️ 方向鍵 / WASD 開車・拖曳畫面轉視角・滾輪縮放</div>
+
+      <button id="btn-explore" class="big-btn explore hidden">✨ 進入探索</button>
+      <div id="task-hint" class="hidden"></div>
+    </div>
+
+    <!-- NPC 對話 -->
+    <div id="dialog" class="hidden" role="dialog" aria-live="polite">
+      <div class="avatar" id="dlg-avatar"></div>
+      <div class="bubble">
+        <div class="name" id="dlg-name"></div>
+        <div class="text" id="dlg-text"></div>
+        <div class="dlg-actions" id="dlg-actions"></div>
+      </div>
+      <button class="speak-btn" id="dlg-speak" title="朗讀">🔊</button>
+    </div>
+
+    <!-- 通用彈窗 -->
+    <div id="modal" class="hidden" role="dialog">
+      <div class="modal-sheet paper-card">
+        <button class="close-btn" id="modal-close" aria-label="關閉">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+    <div id="stamp-fx" class="hidden"></div>
+    <div id="fade" class="hidden"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
