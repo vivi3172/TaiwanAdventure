@@ -205,7 +205,7 @@ function buildTemple() {
   g.add(cols);
   parts.push({ obj: cols, delay: 0.55, kind: 'rise' });
   // 屋頂
-  const roofMat = layerMats('#d9844a', 0.3);
+  const roofMat = layerMats('#d0603e', 0.3);
   const tri = new THREE.Shape();
   tri.moveTo(-1.7, 0); tri.lineTo(1.7, 0); tri.lineTo(0, 0.9); tri.lineTo(-1.7, 0);
   const roofGeo = new THREE.ExtrudeGeometry(tri, { depth: 4.4, bevelEnabled: false });
