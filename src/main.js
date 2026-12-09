@@ -1124,5 +1124,5 @@ function confirmReset(body) {
 // 啟動
 boot();
 
-// 測試與除錯用（不影響遊戲）
-window.__ta = { game, drive, state, cam, LM, world, startAuto, placeCarOnRoad, arrive, explore, runGame, refreshHud };
+// 測試與除錯用：只在網址加上 ?test 時開啟
+if (TEST) window.__ta = { game, drive, state, cam, LM, world, startAuto, placeCarOnRoad, arrive, explore, runGame, refreshHud };
