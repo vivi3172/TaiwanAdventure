@@ -15,6 +15,12 @@ npm run preview  # 預覽 build 結果
 
 不需要後端、帳號或網路 API。所有美術都用程式即時產生（Three.js 幾何 + Canvas/SVG），所有音樂與音效都用 Web Audio 即時合成，沒有外部素材。
 
+## 線上遊玩（GitHub Pages）
+
+https://vivi3172.github.io/TaiwanAdventure/
+
+每次推送到 `main` 或 `claude/vigilant-dijkstra-yu0oy8`，GitHub Actions（`.github/workflows/deploy-pages.yml`）會自動 build 並部署。第一次使用前，請到 repo 的 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。
+
 ## 第一階段內容（目前版本）
 
 | 功能 | 說明 |
